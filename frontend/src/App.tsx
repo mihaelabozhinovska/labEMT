@@ -12,6 +12,7 @@ import RegisterPage from './pages/RegisterPage';
 import AccommodationDetails from './pages/AccommodationDetails';
 import HostDetails from './pages/HostDetails';
 import CountryDetails from './pages/CountryDetails';
+import AdminDashboardPage from './pages/AdminDashboardPage';
 
 const theme = createTheme({
     palette: {
@@ -37,6 +38,14 @@ const App = () => (
                         <Route path="/hosts/:id" element={<ProtectedRoute><HostDetails /></ProtectedRoute>} />
                         <Route path="/countries" element={<ProtectedRoute><CountriesPage /></ProtectedRoute>} />
                         <Route path="/countries/:id" element={<ProtectedRoute><CountryDetails /></ProtectedRoute>} />
+                        <Route
+                            path="/admin"
+                            element={
+                                <ProtectedRoute requiredRole="ROLE_ADMIN">
+                                    <AdminDashboardPage />
+                                </ProtectedRoute>
+                            }
+                        />
                     </Route>
                     <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>

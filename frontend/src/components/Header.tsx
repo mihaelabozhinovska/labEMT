@@ -1,5 +1,6 @@
 import { AppBar, Toolbar, Button, Box, Chip } from '@mui/material';
 import HotelIcon from '@mui/icons-material/Hotel';
+import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
@@ -51,6 +52,20 @@ const Header = () => {
                             {link.label}
                         </Button>
                     ))}
+                    {user?.role === 'ROLE_ADMIN' && (
+                        <Button
+                            color="inherit"
+                            onClick={() => navigate('/admin')}
+                            startIcon={<AdminPanelSettingsIcon />}
+                            sx={{
+                                fontWeight: location.pathname === '/admin' ? 700 : 400,
+                                borderBottom: location.pathname === '/admin' ? '2px solid white' : '2px solid transparent',
+                                borderRadius: 0,
+                            }}
+                        >
+                            Admin
+                        </Button>
+                    )}
                 </Box>
 
                 {isAuthenticated && user ? (
